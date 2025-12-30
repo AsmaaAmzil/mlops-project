@@ -1,0 +1,24 @@
+stages:
+  train:
+    cmd: python -m src.training.train --config config/params.yaml --cpu
+    deps:
+      - src/training/train.py
+      - src/models/model.py
+      - src/data/dataset.py
+      - config/params.yaml
+    outs:
+      - checkpoints
+
+  evaluate:
+    cmd: python -m src.training.evaluate --config config/params.yaml --model-path checkpoints/model_best.pth --output-dir output
+    deps:
+      - src/training/evaluate.py
+      - src/models/model.py
+      - config/params.yaml
+      - checkpoints/model_best.pth
+    metrics:
+      - output/metrics/evaluation_metrics.json:
+          cache: false
+    plots:
+      - output/plots/confusion_matrix.png:
+          cache: false

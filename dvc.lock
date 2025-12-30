@@ -1,0 +1,56 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: python -m src.training.train --config config/params.yaml --cpu
+    deps:
+    - path: config/params.yaml
+      hash: md5
+      md5: 02ebc155a3ec9312719998df161361eb
+      size: 1694
+    - path: src/data/dataset.py
+      hash: md5
+      md5: 012c9e67f0a8a9545b18a7b3bbd0776f
+      size: 8016
+    - path: src/models/model.py
+      hash: md5
+      md5: 89c618ef5a361cedbfce467128d910b8
+      size: 5499
+    - path: src/training/train.py
+      hash: md5
+      md5: 22c4db8a5b778007b19cb7de884ec9b9
+      size: 15131
+    outs:
+    - path: checkpoints
+      hash: md5
+      md5: 47292bf9e5928127c0b1d17616bfe295.dir
+      size: 224546647
+      nfiles: 51
+  evaluate:
+    cmd: python -m src.training.evaluate --config config/params.yaml 
+      --model-path checkpoints/model_best.pth --output-dir output
+    deps:
+    - path: checkpoints/model_best.pth
+      hash: md5
+      md5: cbe1cd939575e9de14a1a8b8fef6507c
+      size: 4402677
+    - path: config/params.yaml
+      hash: md5
+      md5: 02ebc155a3ec9312719998df161361eb
+      size: 1694
+    - path: src/models/model.py
+      hash: md5
+      md5: 89c618ef5a361cedbfce467128d910b8
+      size: 5499
+    - path: src/training/evaluate.py
+      hash: md5
+      md5: 0888cd48973d533c34959e15ad8a1dfa
+      size: 18734
+    outs:
+    - path: output/metrics/evaluation_metrics.json
+      hash: md5
+      md5: eb096b4d11f0d894d774fbf75b996f85
+      size: 3834
+    - path: output/plots/confusion_matrix.png
+      hash: md5
+      md5: 48a1f87ddb2bac038034a801c8d72d1f
+      size: 270744

@@ -1,0 +1,17 @@
+# Ignore files and directories for DVC
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+env/
+.git/
+.github/
+.vscode/
+.idea/
+*.log
+logs/
+wandb/
+mlruns/
+.DS_Store
+Thumbs.db
