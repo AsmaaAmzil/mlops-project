@@ -1,0 +1,17 @@
+{"time":"2025-12-30T20:09:48.5308973+01:00","level":"INFO","msg":"stream: starting","core version":"0.23.1"}
+{"time":"2025-12-30T20:09:52.6320939+01:00","level":"INFO","msg":"stream: created new stream","id":"m8v7gr86"}
+{"time":"2025-12-30T20:09:52.6338603+01:00","level":"INFO","msg":"stream: started","id":"m8v7gr86"}
+{"time":"2025-12-30T20:09:52.6379479+01:00","level":"INFO","msg":"writer: started","stream_id":"m8v7gr86"}
+{"time":"2025-12-30T20:09:52.6379479+01:00","level":"INFO","msg":"handler: started","stream_id":"m8v7gr86"}
+{"time":"2025-12-30T20:09:52.6379479+01:00","level":"INFO","msg":"sender: started","stream_id":"m8v7gr86"}
+{"time":"2025-12-30T22:22:29.8585405+01:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/asmaaamzil2002-fssm/distributed_training/m8v7gr86/file_stream\": dial tcp 35.186.228.49:443: connectex: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond."}
+{"time":"2025-12-30T22:22:32.2042127+01:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/asmaaamzil2002-fssm/distributed_training/m8v7gr86/file_stream\": dial tcp: lookup api.wandb.ai: no such host"}
+{"time":"2025-12-30T22:22:36.9157531+01:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/asmaaamzil2002-fssm/distributed_training/m8v7gr86/file_stream\": dial tcp: lookup api.wandb.ai: no such host"}
+{"time":"2025-12-30T22:22:46.3909256+01:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/asmaaamzil2002-fssm/distributed_training/m8v7gr86/file_stream\": dial tcp: lookup api.wandb.ai: no such host"}
+{"time":"2025-12-30T22:23:04.7698088+01:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/asmaaamzil2002-fssm/distributed_training/m8v7gr86/file_stream\": dial tcp: lookup api.wandb.ai: no such host"}
+{"time":"2025-12-30T23:08:26.3479962+01:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-12-30T23:08:26.6303888+01:00","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2025-12-30T23:08:26.7129721+01:00","level":"INFO","msg":"stream: closing","id":"m8v7gr86"}
+{"time":"2025-12-30T23:08:26.7129721+01:00","level":"INFO","msg":"handler: closed","stream_id":"m8v7gr86"}
+{"time":"2025-12-30T23:08:26.7140438+01:00","level":"INFO","msg":"sender: closed","stream_id":"m8v7gr86"}
+{"time":"2025-12-30T23:08:26.7146242+01:00","level":"INFO","msg":"stream: closed","id":"m8v7gr86"}

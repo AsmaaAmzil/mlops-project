@@ -1,0 +1,118 @@
+_wandb:
+    value:
+        cli_version: 0.23.1
+        e:
+            1sb9x9h9edrqysxhscxqm2bikuzwb8vg:
+                args:
+                    - --config
+                    - config/params.yaml
+                    - --model-path
+                    - checkpoints/model_best.pth
+                    - --output-dir
+                    - output
+                cpu_count: 4
+                cpu_count_logical: 8
+                disk:
+                    /:
+                        total: "1022186483712"
+                        used: "925079216128"
+                email: asmaaamzil2002@gmail.com
+                executable: C:\Users\admin\CascadeProjects\windsurf-project\.venv\Scripts\python.exe
+                host: DESKTOP-V96B4B1
+                memory:
+                    total: "16942211072"
+                os: Windows-11-10.0.26200-SP0
+                program: -m src.training.evaluate
+                python: CPython 3.13.2
+                root: C:\Users\admin\CascadeProjects\windsurf-project
+                startedAt: "2025-12-30T17:35:43.399689Z"
+                writerId: 1sb9x9h9edrqysxhscxqm2bikuzwb8vg
+        m: []
+        python_version: 3.13.2
+        t:
+            "1":
+                - 1
+                - 5
+                - 41
+                - 53
+                - 105
+            "2":
+                - 1
+                - 5
+                - 41
+                - 53
+                - 105
+            "3":
+                - 2
+                - 13
+                - 16
+            "4": 3.13.2
+            "5": 0.23.1
+            "8":
+                - 3
+            "12": 0.23.1
+            "13": windows-amd64
+data:
+    value:
+        data_dir: data/raw
+        dataset: CIFAR10
+        download: true
+        test_split: 0.1
+        train_split: 0.8
+        val_split: 0.1
+distributed:
+    value:
+        backend: gloo
+        dist_url: tcp://127.0.0.1:12345
+        elastic:
+            enabled: true
+            max_restarts: 3
+            max_world_size: 4
+            min_world_size: 1
+            rdzv_backend: c10d
+            rdzv_endpoint: localhost:29500
+            rdzv_id: distributed_training
+            restart_timeout: 300
+        init_method: env://
+        local_rank: 0
+        rank: 0
+        world_size: 1
+dvc:
+    value:
+        data_dir: data
+        remote: storage
+        remote_url: gdrive://your-google-drive-folder-id
+kubeflow:
+    value:
+        cpu_limit: "2"
+        gpu_limit: 1
+        gpu_type: nvidia.com/gpu
+        image: your-registry/distributed-pytorch:latest
+        memory_limit: 8Gi
+        namespace: kubeflow
+        tolerations: []
+logging:
+    value:
+        checkpoint_dir: checkpoints
+        checkpoint_interval: 1
+        experiment_name: distributed_training
+        log_dir: logs
+        output_dir: output
+        use_mlflow: true
+        use_wandb: true
+model:
+    value:
+        name: SimpleCNN
+        num_classes: 10
+        pretrained: false
+training:
+    value:
+        batch_size: 64
+        device: cpu
+        learning_rate: 0.001
+        log_interval: 10
+        momentum: 0.9
+        num_epochs: 50
+        num_workers: 4
+        seed: 42
+        weight_decay: "1e-4"

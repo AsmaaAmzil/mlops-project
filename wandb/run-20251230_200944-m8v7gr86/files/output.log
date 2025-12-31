@@ -1,0 +1,451 @@
+2025/12/30 20:09:55 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2025/12/30 20:09:55 INFO mlflow.store.db.utils: Updating database tables
+2025/12/30 20:09:55 INFO alembic.runtime.migration: Context impl SQLiteImpl.
+2025/12/30 20:09:55 INFO alembic.runtime.migration: Will assume non-transactional DDL.
+2025/12/30 20:09:55 INFO alembic.runtime.migration: Context impl SQLiteImpl.
+2025/12/30 20:09:55 INFO alembic.runtime.migration: Will assume non-transactional DDL.
+Epoch 0: Train:   0%|        | 0/703 [00:00<?, ?it/s]C:\Users\admin\CascadeProjects\windsurf-project\.venv\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+Epoch 0: Train: 100%|█| 703/703 [01:37<00:00,  7.24it
+[32m2025-12-30 20:11:33.942[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 0 - Train Loss: 2.1661, Acc: 20.31%[0m
+Epoch 0: Val: 100%|██| 79/79 [01:11<00:00,  1.11it/s]
+[32m2025-12-30 20:12:45.223[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 0 - Val Loss: 1.9432, Acc: 32.22%[0m
+[32m2025-12-30 20:12:45.381[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 20:12:45.382[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_0.pth[0m
+2025/12/30 20:12:45 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+2025/12/30 20:13:07 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2025/12/30 20:13:07 INFO mlflow.store.db.utils: Updating database tables
+2025/12/30 20:13:07 INFO alembic.runtime.migration: Context impl SQLiteImpl.
+2025/12/30 20:13:07 INFO alembic.runtime.migration: Will assume non-transactional DDL.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '3' of model 'distributed_training_model'.
+Epoch 1: Train: 100%|█| 703/703 [02:19<00:00,  5.06it
+[32m2025-12-30 20:15:26.559[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 1 - Train Loss: 1.9232, Acc: 31.16%[0m
+Epoch 1: Val: 100%|██| 79/79 [00:53<00:00,  1.48it/s]
+[32m2025-12-30 20:16:20.108[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 1 - Val Loss: 1.7667, Acc: 37.16%[0m
+[32m2025-12-30 20:16:20.223[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 20:16:20.224[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_1.pth[0m
+2025/12/30 20:16:20 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '4' of model 'distributed_training_model'.
+Epoch 2: Train: 100%|█| 703/703 [02:36<00:00,  4.50it
+[32m2025-12-30 20:19:09.406[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 2 - Train Loss: 1.7960, Acc: 36.07%[0m
+Epoch 2: Val: 100%|██| 79/79 [01:11<00:00,  1.11it/s]
+[32m2025-12-30 20:20:21.009[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 2 - Val Loss: 1.6570, Acc: 42.10%[0m
+[32m2025-12-30 20:20:21.287[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 20:20:21.288[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_2.pth[0m
+2025/12/30 20:20:21 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '5' of model 'distributed_training_model'.
+Epoch 3: Train: 100%|█| 703/703 [03:01<00:00,  3.86it
+[32m2025-12-30 20:23:36.279[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 3 - Train Loss: 1.7087, Acc: 39.14%[0m
+Epoch 3: Val: 100%|██| 79/79 [01:11<00:00,  1.11it/s]
+[32m2025-12-30 20:24:47.420[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 3 - Val Loss: 1.5650, Acc: 45.28%[0m
+[32m2025-12-30 20:24:47.530[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 20:24:47.532[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_3.pth[0m
+2025/12/30 20:24:47 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '6' of model 'distributed_training_model'.
+Epoch 4: Train: 100%|█| 703/703 [02:52<00:00,  4.08it
+[32m2025-12-30 20:27:53.500[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 4 - Train Loss: 1.6382, Acc: 41.69%[0m
+Epoch 4: Val: 100%|██| 79/79 [00:51<00:00,  1.54it/s]
+[32m2025-12-30 20:28:44.835[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 4 - Val Loss: 1.5007, Acc: 47.26%[0m
+[32m2025-12-30 20:28:44.935[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 20:28:44.936[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_4.pth[0m
+2025/12/30 20:28:44 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '7' of model 'distributed_training_model'.
+Epoch 5: Train: 100%|█| 703/703 [02:01<00:00,  5.79it
+[32m2025-12-30 20:30:57.993[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 5 - Train Loss: 1.5875, Acc: 43.76%[0m
+Epoch 5: Val: 100%|██| 79/79 [14:44<00:00, 11.20s/it]
+[32m2025-12-30 20:45:42.890[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 5 - Val Loss: 1.4584, Acc: 48.62%[0m
+[32m2025-12-30 20:45:42.991[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 20:45:43.000[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_5.pth[0m
+2025/12/30 20:45:43 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '8' of model 'distributed_training_model'.
+Epoch 6: Train: 100%|█| 703/703 [01:58<00:00,  5.91it
+[32m2025-12-30 20:47:52.653[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 6 - Train Loss: 1.5453, Acc: 45.01%[0m
+Epoch 6: Val: 100%|██| 79/79 [02:24<00:00,  1.82s/it]
+[32m2025-12-30 20:50:16.728[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 6 - Val Loss: 1.4255, Acc: 50.38%[0m
+[32m2025-12-30 20:50:16.810[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 20:50:16.812[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_6.pth[0m
+2025/12/30 20:50:16 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '9' of model 'distributed_training_model'.
+Epoch 7: Train: 100%|█| 703/703 [02:46<00:00,  4.21it
+[32m2025-12-30 20:53:15.021[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 7 - Train Loss: 1.5038, Acc: 46.71%[0m
+Epoch 7: Val: 100%|██| 79/79 [01:28<00:00,  1.12s/it]
+[32m2025-12-30 20:54:43.540[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 7 - Val Loss: 1.3843, Acc: 51.52%[0m
+[32m2025-12-30 20:54:43.608[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 20:54:43.609[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_7.pth[0m
+2025/12/30 20:54:43 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '10' of model 'distributed_training_model'.
+Epoch 8: Train: 100%|█| 703/703 [01:39<00:00,  7.06it
+[32m2025-12-30 20:56:33.325[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 8 - Train Loss: 1.4767, Acc: 47.62%[0m
+Epoch 8: Val: 100%|██| 79/79 [00:38<00:00,  2.07it/s]
+[32m2025-12-30 20:57:11.437[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 8 - Val Loss: 1.3516, Acc: 52.78%[0m
+[32m2025-12-30 20:57:11.492[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 20:57:11.493[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_8.pth[0m
+2025/12/30 20:57:11 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '11' of model 'distributed_training_model'.
+Epoch 9: Train: 100%|█| 703/703 [01:37<00:00,  7.23it
+[32m2025-12-30 20:58:56.425[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 9 - Train Loss: 1.4485, Acc: 48.46%[0m
+Epoch 9: Val: 100%|██| 79/79 [00:38<00:00,  2.03it/s]
+[32m2025-12-30 20:59:35.415[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 9 - Val Loss: 1.3271, Acc: 53.44%[0m
+[32m2025-12-30 20:59:35.465[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 20:59:35.466[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_9.pth[0m
+2025/12/30 20:59:35 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '12' of model 'distributed_training_model'.
+Epoch 10: Train: 100%|█| 703/703 [01:39<00:00,  7.05i
+[32m2025-12-30 21:01:23.163[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 10 - Train Loss: 1.4200, Acc: 49.84%[0m
+Epoch 10: Val: 100%|█| 79/79 [00:36<00:00,  2.14it/s]
+[32m2025-12-30 21:02:00.103[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 10 - Val Loss: 1.2882, Acc: 54.80%[0m
+[32m2025-12-30 21:02:00.149[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 21:02:00.150[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_10.pth[0m
+2025/12/30 21:02:00 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '13' of model 'distributed_training_model'.
+Epoch 11: Train: 100%|█| 703/703 [01:37<00:00,  7.21i
+[32m2025-12-30 21:03:46.192[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 11 - Train Loss: 1.3881, Acc: 50.89%[0m
+Epoch 11: Val: 100%|█| 79/79 [00:42<00:00,  1.85it/s]
+[32m2025-12-30 21:04:28.974[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 11 - Val Loss: 1.2572, Acc: 55.94%[0m
+[32m2025-12-30 21:04:29.024[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 21:04:29.026[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_11.pth[0m
+2025/12/30 21:04:29 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '14' of model 'distributed_training_model'.
+Epoch 12: Train: 100%|█| 703/703 [01:44<00:00,  6.73i
+[32m2025-12-30 21:06:23.005[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 12 - Train Loss: 1.3674, Acc: 51.66%[0m
+Epoch 12: Val: 100%|█| 79/79 [00:42<00:00,  1.87it/s]
+[32m2025-12-30 21:07:05.204[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 12 - Val Loss: 1.2431, Acc: 56.04%[0m
+[32m2025-12-30 21:07:05.256[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 21:07:05.256[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_12.pth[0m
+2025/12/30 21:07:05 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '15' of model 'distributed_training_model'.
+Epoch 13: Train: 100%|█| 703/703 [01:45<00:00,  6.64i
+[32m2025-12-30 21:08:58.739[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 13 - Train Loss: 1.3384, Acc: 52.82%[0m
+Epoch 13: Val: 100%|█| 79/79 [00:43<00:00,  1.81it/s]
+[32m2025-12-30 21:09:42.338[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 13 - Val Loss: 1.2098, Acc: 57.54%[0m
+[32m2025-12-30 21:09:42.387[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 21:09:42.392[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_13.pth[0m
+2025/12/30 21:09:42 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '16' of model 'distributed_training_model'.
+Epoch 14: Train: 100%|█| 703/703 [01:43<00:00,  6.78i
+[32m2025-12-30 21:11:34.894[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 14 - Train Loss: 1.3138, Acc: 53.62%[0m
+Epoch 14: Val: 100%|█| 79/79 [00:43<00:00,  1.82it/s]
+[32m2025-12-30 21:12:18.326[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 14 - Val Loss: 1.1910, Acc: 58.46%[0m
+[32m2025-12-30 21:12:18.371[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 21:12:18.372[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_14.pth[0m
+2025/12/30 21:12:18 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '17' of model 'distributed_training_model'.
+Epoch 15: Train: 100%|█| 703/703 [01:44<00:00,  6.72i
+[32m2025-12-30 21:14:10.812[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 15 - Train Loss: 1.2884, Acc: 54.81%[0m
+Epoch 15: Val: 100%|█| 79/79 [00:44<00:00,  1.77it/s]
+[32m2025-12-30 21:14:55.581[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 15 - Val Loss: 1.1618, Acc: 59.30%[0m
+[32m2025-12-30 21:14:55.623[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 21:14:55.624[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_15.pth[0m
+2025/12/30 21:14:55 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '18' of model 'distributed_training_model'.
+Epoch 16: Train: 100%|█| 703/703 [01:44<00:00,  6.70i
+[32m2025-12-30 21:16:49.015[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 16 - Train Loss: 1.2671, Acc: 55.23%[0m
+Epoch 16: Val: 100%|█| 79/79 [00:46<00:00,  1.70it/s]
+[32m2025-12-30 21:17:35.428[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 16 - Val Loss: 1.1447, Acc: 59.72%[0m
+[32m2025-12-30 21:17:35.474[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 21:17:35.475[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_16.pth[0m
+2025/12/30 21:17:35 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '19' of model 'distributed_training_model'.
+Epoch 17: Train: 100%|█| 703/703 [01:59<00:00,  5.88i
+[32m2025-12-30 21:19:45.542[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 17 - Train Loss: 1.2475, Acc: 56.21%[0m
+Epoch 17: Val: 100%|█| 79/79 [00:49<00:00,  1.61it/s]
+[32m2025-12-30 21:20:34.591[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 17 - Val Loss: 1.1159, Acc: 61.04%[0m
+[32m2025-12-30 21:20:34.627[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 21:20:34.628[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_17.pth[0m
+2025/12/30 21:20:34 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '20' of model 'distributed_training_model'.
+Epoch 18: Train: 100%|█| 703/703 [01:43<00:00,  6.80i
+[32m2025-12-30 21:22:27.479[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 18 - Train Loss: 1.2291, Acc: 56.86%[0m
+Epoch 18: Val: 100%|█| 79/79 [00:43<00:00,  1.82it/s]
+[32m2025-12-30 21:23:11.027[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 18 - Val Loss: 1.0984, Acc: 61.62%[0m
+[32m2025-12-30 21:23:11.088[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 21:23:11.089[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_18.pth[0m
+2025/12/30 21:23:11 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '21' of model 'distributed_training_model'.
+Epoch 19: Train: 100%|█| 703/703 [01:56<00:00,  6.06i
+[32m2025-12-30 21:25:15.178[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 19 - Train Loss: 1.2120, Acc: 57.62%[0m
+Epoch 19: Val: 100%|█| 79/79 [00:46<00:00,  1.69it/s]
+[32m2025-12-30 21:26:02.021[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 19 - Val Loss: 1.0878, Acc: 61.84%[0m
+[32m2025-12-30 21:26:02.085[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 21:26:02.086[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_19.pth[0m
+2025/12/30 21:26:02 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '22' of model 'distributed_training_model'.
+Epoch 20: Train: 100%|█| 703/703 [01:50<00:00,  6.38i
+[32m2025-12-30 21:28:01.154[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 20 - Train Loss: 1.2007, Acc: 57.89%[0m
+Epoch 20: Val: 100%|█| 79/79 [00:41<00:00,  1.91it/s]
+[32m2025-12-30 21:28:42.570[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 20 - Val Loss: 1.0755, Acc: 62.56%[0m
+[32m2025-12-30 21:28:42.628[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 21:28:42.630[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_20.pth[0m
+2025/12/30 21:28:42 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '23' of model 'distributed_training_model'.
+Epoch 21: Train: 100%|█| 703/703 [01:50<00:00,  6.38i
+[32m2025-12-30 21:30:41.257[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 21 - Train Loss: 1.1805, Acc: 58.75%[0m
+Epoch 21: Val: 100%|█| 79/79 [00:40<00:00,  1.95it/s]
+[32m2025-12-30 21:31:21.842[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 21 - Val Loss: 1.0531, Acc: 63.52%[0m
+[32m2025-12-30 21:31:21.892[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 21:31:21.893[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_21.pth[0m
+2025/12/30 21:31:21 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '24' of model 'distributed_training_model'.
+Epoch 22: Train: 100%|█| 703/703 [01:45<00:00,  6.64i
+[32m2025-12-30 21:33:17.230[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 22 - Train Loss: 1.1632, Acc: 59.27%[0m
+Epoch 22: Val: 100%|█| 79/79 [01:09<00:00,  1.14it/s]
+[32m2025-12-30 21:34:26.676[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 22 - Val Loss: 1.0483, Acc: 63.74%[0m
+[32m2025-12-30 21:34:26.750[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 21:34:26.751[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_22.pth[0m
+2025/12/30 21:34:26 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '25' of model 'distributed_training_model'.
+Epoch 23: Train: 100%|█| 703/703 [02:17<00:00,  5.12i
+[32m2025-12-30 21:36:58.549[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 23 - Train Loss: 1.1528, Acc: 59.51%[0m
+Epoch 23: Val: 100%|█| 79/79 [01:19<00:00,  1.01s/it]
+[32m2025-12-30 21:38:18.591[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 23 - Val Loss: 1.0308, Acc: 65.20%[0m
+[32m2025-12-30 21:38:19.062[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 21:38:19.063[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_23.pth[0m
+2025/12/30 21:38:19 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '26' of model 'distributed_training_model'.
+Epoch 24: Train: 100%|█| 703/703 [01:23<00:00,  8.42i
+[32m2025-12-30 21:39:57.086[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 24 - Train Loss: 1.1354, Acc: 60.36%[0m
+Epoch 24: Val: 100%|█| 79/79 [00:28<00:00,  2.80it/s]
+[32m2025-12-30 21:40:25.315[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 24 - Val Loss: 1.0137, Acc: 65.04%[0m
+[32m2025-12-30 21:40:25.353[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_24.pth[0m
+2025/12/30 21:40:25 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '27' of model 'distributed_training_model'.
+Epoch 25: Train: 100%|█| 703/703 [01:23<00:00,  8.40i
+[32m2025-12-30 21:41:55.902[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 25 - Train Loss: 1.1218, Acc: 60.77%[0m
+Epoch 25: Val: 100%|█| 79/79 [01:13<00:00,  1.08it/s]
+[32m2025-12-30 21:43:09.093[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 25 - Val Loss: 1.0050, Acc: 65.34%[0m
+[32m2025-12-30 21:43:09.155[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 21:43:09.160[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_25.pth[0m
+2025/12/30 21:43:09 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '28' of model 'distributed_training_model'.
+Epoch 26: Train: 100%|█| 703/703 [02:30<00:00,  4.68i
+[32m2025-12-30 21:45:54.750[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 26 - Train Loss: 1.1118, Acc: 61.28%[0m
+Epoch 26: Val: 100%|█| 79/79 [01:09<00:00,  1.13it/s]
+[32m2025-12-30 21:47:04.572[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 26 - Val Loss: 0.9958, Acc: 66.06%[0m
+[32m2025-12-30 21:47:04.697[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 21:47:04.699[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_26.pth[0m
+2025/12/30 21:47:04 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '29' of model 'distributed_training_model'.
+Epoch 27: Train: 100%|█| 703/703 [02:25<00:00,  4.83i
+[32m2025-12-30 21:49:44.027[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 27 - Train Loss: 1.0978, Acc: 61.64%[0m
+Epoch 27: Val: 100%|█| 79/79 [01:07<00:00,  1.16it/s]
+[32m2025-12-30 21:50:51.964[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 27 - Val Loss: 0.9822, Acc: 66.00%[0m
+[32m2025-12-30 21:50:52.016[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_27.pth[0m
+2025/12/30 21:50:52 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '30' of model 'distributed_training_model'.
+Epoch 28: Train: 100%|█| 703/703 [02:18<00:00,  5.09i
+[32m2025-12-30 21:53:24.079[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 28 - Train Loss: 1.0866, Acc: 62.07%[0m
+Epoch 28: Val: 100%|█| 79/79 [01:13<00:00,  1.07it/s]
+[32m2025-12-30 21:54:38.252[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 28 - Val Loss: 0.9733, Acc: 65.86%[0m
+[32m2025-12-30 21:54:38.318[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_28.pth[0m
+2025/12/30 21:54:38 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '31' of model 'distributed_training_model'.
+Epoch 29: Train: 100%|█| 703/703 [02:11<00:00,  5.35i
+[32m2025-12-30 21:57:03.518[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 29 - Train Loss: 1.0791, Acc: 62.27%[0m
+Epoch 29: Val: 100%|█| 79/79 [01:10<00:00,  1.12it/s]
+[32m2025-12-30 21:58:14.342[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 29 - Val Loss: 0.9672, Acc: 66.42%[0m
+[32m2025-12-30 21:58:14.410[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 21:58:14.411[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_29.pth[0m
+2025/12/30 21:58:14 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '32' of model 'distributed_training_model'.
+Epoch 30: Train: 100%|█| 703/703 [02:30<00:00,  4.68i
+[32m2025-12-30 22:01:01.158[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 30 - Train Loss: 1.0585, Acc: 62.94%[0m
+Epoch 30: Val: 100%|█| 79/79 [01:07<00:00,  1.17it/s]
+[32m2025-12-30 22:02:08.711[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 30 - Val Loss: 0.9535, Acc: 67.38%[0m
+[32m2025-12-30 22:02:08.823[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 22:02:08.825[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_30.pth[0m
+2025/12/30 22:02:08 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '33' of model 'distributed_training_model'.
+Epoch 31: Train: 100%|█| 703/703 [02:26<00:00,  4.80i
+[32m2025-12-30 22:04:50.344[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 31 - Train Loss: 1.0573, Acc: 63.01%[0m
+Epoch 31: Val: 100%|█| 79/79 [01:13<00:00,  1.08it/s]
+[32m2025-12-30 22:06:03.498[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 31 - Val Loss: 0.9515, Acc: 67.38%[0m
+[32m2025-12-30 22:06:03.661[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_31.pth[0m
+2025/12/30 22:06:03 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '34' of model 'distributed_training_model'.
+Epoch 32: Train: 100%|█| 703/703 [03:01<00:00,  3.86i
+[32m2025-12-30 22:09:20.382[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 32 - Train Loss: 1.0479, Acc: 63.66%[0m
+Epoch 32: Val: 100%|█| 79/79 [01:27<00:00,  1.10s/it]
+[32m2025-12-30 22:10:47.699[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 32 - Val Loss: 0.9489, Acc: 67.64%[0m
+[32m2025-12-30 22:10:47.788[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 22:10:47.791[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_32.pth[0m
+2025/12/30 22:10:47 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '35' of model 'distributed_training_model'.
+Epoch 33: Train: 100%|█| 703/703 [03:09<00:00,  3.70i
+[32m2025-12-30 22:14:14.037[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 33 - Train Loss: 1.0426, Acc: 63.67%[0m
+Epoch 33: Val: 100%|█| 79/79 [01:27<00:00,  1.10s/it]
+[32m2025-12-30 22:15:41.411[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 33 - Val Loss: 0.9471, Acc: 67.60%[0m
+[32m2025-12-30 22:15:41.535[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_33.pth[0m
+2025/12/30 22:15:41 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '36' of model 'distributed_training_model'.
+Epoch 34: Train: 100%|█| 703/703 [02:15<00:00,  5.21i
+[32m2025-12-30 22:18:12.557[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 34 - Train Loss: 1.0458, Acc: 63.53%[0m
+Epoch 34: Val: 100%|█| 79/79 [00:39<00:00,  2.02it/s]
+[32m2025-12-30 22:18:51.599[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 34 - Val Loss: 0.9455, Acc: 67.80%[0m
+[32m2025-12-30 22:18:51.650[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 22:18:51.651[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_34.pth[0m
+2025/12/30 22:18:51 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '37' of model 'distributed_training_model'.
+Epoch 35: Train: 100%|█| 703/703 [03:02<00:00,  3.85i
+[32m2025-12-30 22:22:01.747[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 35 - Train Loss: 1.0448, Acc: 63.48%[0m
+Epoch 35: Val: 100%|█| 79/79 [01:18<00:00,  1.01it/s]
+[32m2025-12-30 22:23:20.157[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 35 - Val Loss: 0.9442, Acc: 67.82%[0m
+[32m2025-12-30 22:23:20.231[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 22:23:20.233[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_35.pth[0m
+2025/12/30 22:23:20 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '38' of model 'distributed_training_model'.
+Epoch 36: Train: 100%|█| 703/703 [03:01<00:00,  3.88i
+[32m2025-12-30 22:26:39.463[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 36 - Train Loss: 1.0391, Acc: 63.91%[0m
+Epoch 36: Val: 100%|█| 79/79 [01:28<00:00,  1.12s/it]
+[32m2025-12-30 22:28:07.918[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 36 - Val Loss: 0.9435, Acc: 67.98%[0m
+[32m2025-12-30 22:28:07.990[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 22:28:07.996[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_36.pth[0m
+2025/12/30 22:28:07 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '39' of model 'distributed_training_model'.
+Epoch 37: Train: 100%|█| 703/703 [03:51<00:00,  3.04i
+[32m2025-12-30 22:32:18.870[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 37 - Train Loss: 1.0444, Acc: 63.57%[0m
+Epoch 37: Val: 100%|█| 79/79 [01:26<00:00,  1.10s/it]
+[32m2025-12-30 22:33:45.954[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 37 - Val Loss: 0.9417, Acc: 67.82%[0m
+[32m2025-12-30 22:33:46.191[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_37.pth[0m
+2025/12/30 22:33:46 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '40' of model 'distributed_training_model'.
+Epoch 38: Train: 100%|█| 703/703 [03:44<00:00,  3.14i
+[32m2025-12-30 22:37:45.780[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 38 - Train Loss: 1.0376, Acc: 63.87%[0m
+Epoch 38: Val: 100%|█| 79/79 [01:32<00:00,  1.18s/it]
+[32m2025-12-30 22:39:18.847[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 38 - Val Loss: 0.9396, Acc: 67.96%[0m
+[32m2025-12-30 22:39:18.904[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_38.pth[0m
+2025/12/30 22:39:18 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '41' of model 'distributed_training_model'.
+Epoch 39: Train: 100%|█| 703/703 [01:53<00:00,  6.20i
+[32m2025-12-30 22:41:30.339[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 39 - Train Loss: 1.0397, Acc: 63.95%[0m
+Epoch 39: Val: 100%|█| 79/79 [00:44<00:00,  1.78it/s]
+[32m2025-12-30 22:42:14.781[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 39 - Val Loss: 0.9392, Acc: 67.84%[0m
+[32m2025-12-30 22:42:14.813[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_39.pth[0m
+2025/12/30 22:42:14 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '42' of model 'distributed_training_model'.
+Epoch 40: Train: 100%|█| 703/703 [01:52<00:00,  6.24i
+[32m2025-12-30 22:44:15.950[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 40 - Train Loss: 1.0350, Acc: 64.03%[0m
+Epoch 40: Val: 100%|█| 79/79 [00:45<00:00,  1.74it/s]
+[32m2025-12-30 22:45:01.318[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 40 - Val Loss: 0.9382, Acc: 67.84%[0m
+[32m2025-12-30 22:45:01.349[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_40.pth[0m
+2025/12/30 22:45:01 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '43' of model 'distributed_training_model'.
+Epoch 41: Train: 100%|█| 703/703 [01:39<00:00,  7.04i
+[32m2025-12-30 22:46:49.117[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 41 - Train Loss: 1.0358, Acc: 63.73%[0m
+Epoch 41: Val: 100%|█| 79/79 [00:44<00:00,  1.78it/s]
+[32m2025-12-30 22:47:33.499[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 41 - Val Loss: 0.9357, Acc: 67.82%[0m
+[32m2025-12-30 22:47:33.525[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_41.pth[0m
+2025/12/30 22:47:33 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '44' of model 'distributed_training_model'.
+Epoch 42: Train: 100%|█| 703/703 [01:33<00:00,  7.49i
+[32m2025-12-30 22:49:14.911[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 42 - Train Loss: 1.0302, Acc: 64.14%[0m
+Epoch 42: Val: 100%|█| 79/7
+[32m2025-12-30 22:49:51.760[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 42 - Val Loss: 0.9342, Acc: 67.98%[0m
+[32m2025-12-30 22:49:51.807[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_42.pth[0m
+2025/12/30 22:49:51 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '45' of model 'distributed_training_model'.
+Epoch 43: Train: 100%|█| 70
+[32m2025-12-30 22:51:22.753[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 43 - Train Loss: 1.0295, Acc: 64.38%[0m
+Epoch 43: Val: 100%|█| 79/7
+[32m2025-12-30 22:51:58.302[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 43 - Val Loss: 0.9337, Acc: 68.06%[0m
+[32m2025-12-30 22:51:58.404[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 22:51:58.406[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_43.pth[0m
+2025/12/30 22:51:58 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '46' of model 'distributed_training_model'.
+Epoch 44: Train: 100%|█| 70
+[32m2025-12-30 22:53:37.049[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 44 - Train Loss: 1.0318, Acc: 64.01%[0m
+Epoch 44: Val: 100%|█| 79/7
+[32m2025-12-30 22:54:09.520[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 44 - Val Loss: 0.9347, Acc: 68.20%[0m
+[32m2025-12-30 22:54:09.596[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 22:54:09.598[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_44.pth[0m
+2025/12/30 22:54:09 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '47' of model 'distributed_training_model'.
+Epoch 45: Train: 100%|█| 70
+[32m2025-12-30 22:55:54.479[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 45 - Train Loss: 1.0276, Acc: 63.98%[0m
+Epoch 45: Val: 100%|█| 79/7
+[32m2025-12-30 22:56:29.039[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 45 - Val Loss: 0.9315, Acc: 68.32%[0m
+[32m2025-12-30 22:56:29.095[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m254[0m - [1mSaved best model to checkpoints\model_best.pth[0m
+[32m2025-12-30 22:56:29.097[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_45.pth[0m
+2025/12/30 22:56:29 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '48' of model 'distributed_training_model'.
+Epoch 46: Train: 100%|█| 70
+[32m2025-12-30 22:58:21.410[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 46 - Train Loss: 1.0289, Acc: 64.30%[0m
+Epoch 46: Val: 100%|█| 79/7
+[32m2025-12-30 22:59:08.868[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 46 - Val Loss: 0.9314, Acc: 68.30%[0m
+[32m2025-12-30 22:59:08.910[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_46.pth[0m
+2025/12/30 22:59:08 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '49' of model 'distributed_training_model'.
+Epoch 47: Train: 100%|█| 70
+[32m2025-12-30 23:01:27.041[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 47 - Train Loss: 1.0294, Acc: 64.11%[0m
+Epoch 47: Val: 100%|█| 79/7
+[32m2025-12-30 23:02:09.846[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 47 - Val Loss: 0.9307, Acc: 68.22%[0m
+[32m2025-12-30 23:02:09.892[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_47.pth[0m
+2025/12/30 23:02:09 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '50' of model 'distributed_training_model'.
+Epoch 48: Train: 100%|█| 70
+[32m2025-12-30 23:04:11.804[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 48 - Train Loss: 1.0268, Acc: 64.20%[0m
+Epoch 48: Val: 100%|█| 79/7
+[32m2025-12-30 23:04:58.674[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 48 - Val Loss: 0.9298, Acc: 68.30%[0m
+[32m2025-12-30 23:04:58.714[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_48.pth[0m
+2025/12/30 23:04:58 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '51' of model 'distributed_training_model'.
+Epoch 49: Train: 100%|█| 70
+[32m2025-12-30 23:07:19.881[0m | [1mINFO    [0m | [36m__main__[0m:[36mtrain_epoch[0m:[36m181[0m - [1mEpoch 49 - Train Loss: 1.0242, Acc: 64.33%[0m
+Epoch 49: Val: 100%|█| 79/7
+[32m2025-12-30 23:08:08.272[0m | [1mINFO    [0m | [36m__main__[0m:[36mvalidate[0m:[36m213[0m - [1mEpoch 49 - Val Loss: 0.9278, Acc: 68.26%[0m
+[32m2025-12-30 23:08:08.321[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_49.pth[0m
+2025/12/30 23:08:08 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '52' of model 'distributed_training_model'.
+[32m2025-12-30 23:08:16.472[0m | [1mINFO    [0m | [36m__main__[0m:[36msave_checkpoint[0m:[36m256[0m - [1mSaved checkpoint to checkpoints\checkpoint_epoch_49.pth[0m
+2025/12/30 23:08:16 WARNING mlflow.models.model: `artifact_path` is deprecated. Please use `name` instead.
+Registered model 'distributed_training_model' already exists. Creating a new version of this model...
+Created version '53' of model 'distributed_training_model'.

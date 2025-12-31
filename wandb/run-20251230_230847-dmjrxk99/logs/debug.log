@@ -1,0 +1,26 @@
+2025-12-30 23:08:47,934 INFO    MainThread:52744 [wandb_setup.py:_flush():80] Current SDK version is 0.23.1
+2025-12-30 23:08:47,934 INFO    MainThread:52744 [wandb_setup.py:_flush():80] Configure stats pid to 52744
+2025-12-30 23:08:47,934 INFO    MainThread:52744 [wandb_setup.py:_flush():80] Loading settings from C:\Users\admin\.config\wandb\settings
+2025-12-30 23:08:47,934 INFO    MainThread:52744 [wandb_setup.py:_flush():80] Loading settings from C:\Users\admin\CascadeProjects\windsurf-project\wandb\settings
+2025-12-30 23:08:47,934 INFO    MainThread:52744 [wandb_setup.py:_flush():80] Loading settings from environment variables
+2025-12-30 23:08:47,934 INFO    MainThread:52744 [wandb_init.py:setup_run_log_directory():714] Logging user logs to C:\Users\admin\CascadeProjects\windsurf-project\wandb\run-20251230_230847-dmjrxk99\logs\debug.log
+2025-12-30 23:08:47,935 INFO    MainThread:52744 [wandb_init.py:setup_run_log_directory():715] Logging internal logs to C:\Users\admin\CascadeProjects\windsurf-project\wandb\run-20251230_230847-dmjrxk99\logs\debug-internal.log
+2025-12-30 23:08:47,935 INFO    MainThread:52744 [wandb_init.py:init():841] calling init triggers
+2025-12-30 23:08:47,935 INFO    MainThread:52744 [wandb_init.py:init():846] wandb.init called with sweep_config: {}
+config: {'training': {'batch_size': 64, 'num_epochs': 50, 'learning_rate': 0.001, 'weight_decay': '1e-4', 'momentum': 0.9, 'num_workers': 4, 'device': 'cpu', 'seed': 42, 'log_interval': 10}, 'model': {'name': 'SimpleCNN', 'pretrained': False, 'num_classes': 10}, 'distributed': {'backend': 'gloo', 'init_method': 'env://', 'world_size': 1, 'rank': 0, 'local_rank': 0, 'dist_url': 'tcp://127.0.0.1:12345', 'elastic': {'enabled': True, 'min_world_size': 1, 'max_world_size': 4, 'rdzv_backend': 'c10d', 'rdzv_endpoint': 'localhost:29500', 'rdzv_id': 'distributed_training', 'max_restarts': 3, 'restart_timeout': 300}}, 'data': {'dataset': 'CIFAR10', 'data_dir': 'data/raw', 'train_split': 0.8, 'val_split': 0.1, 'test_split': 0.1, 'download': True}, 'logging': {'log_dir': 'logs', 'checkpoint_dir': 'checkpoints', 'checkpoint_interval': 1, 'experiment_name': 'distributed_training', 'use_wandb': True, 'use_mlflow': True, 'output_dir': 'output'}, 'dvc': {'remote': 'storage', 'remote_url': 'gdrive://your-google-drive-folder-id', 'data_dir': 'data'}, 'kubeflow': {'namespace': 'kubeflow', 'image': 'your-registry/distributed-pytorch:latest', 'gpu_limit': 1, 'cpu_limit': '2', 'memory_limit': '8Gi', 'gpu_type': 'nvidia.com/gpu', 'node_selector': {}, 'tolerations': [], 'affinity': {}}, '_wandb': {}}
+2025-12-30 23:08:47,935 INFO    MainThread:52744 [wandb_init.py:init():889] starting backend
+2025-12-30 23:08:51,254 INFO    MainThread:52744 [wandb_init.py:init():892] sending inform_init request
+2025-12-30 23:08:51,310 INFO    MainThread:52744 [wandb_init.py:init():900] backend started and connected
+2025-12-30 23:08:51,314 INFO    MainThread:52744 [wandb_init.py:init():970] updated telemetry
+2025-12-30 23:08:51,320 INFO    MainThread:52744 [wandb_init.py:init():994] communicating run to backend with 90.0 second timeout
+2025-12-30 23:08:56,633 INFO    MainThread:52744 [wandb_init.py:init():1041] starting run threads in backend
+2025-12-30 23:08:57,507 INFO    MainThread:52744 [wandb_run.py:_console_start():2521] atexit reg
+2025-12-30 23:08:57,508 INFO    MainThread:52744 [wandb_run.py:_redirect():2369] redirect: wrap_raw
+2025-12-30 23:08:57,508 INFO    MainThread:52744 [wandb_run.py:_redirect():2438] Wrapping output streams.
+2025-12-30 23:08:57,508 INFO    MainThread:52744 [wandb_run.py:_redirect():2461] Redirects installed.
+2025-12-30 23:08:57,524 INFO    MainThread:52744 [wandb_init.py:init():1081] run started, returning control to user process
+2025-12-30 23:09:19,618 INFO    MainThread:52744 [wandb_run.py:_finish():2287] finishing run asmaaamzil2002-fssm/distributed_training/dmjrxk99
+2025-12-30 23:09:19,619 INFO    MainThread:52744 [wandb_run.py:_atexit_cleanup():2486] got exitcode: 0
+2025-12-30 23:09:19,619 INFO    MainThread:52744 [wandb_run.py:_restore():2468] restore
+2025-12-30 23:09:19,620 INFO    MainThread:52744 [wandb_run.py:_restore():2474] restore done
+2025-12-30 23:09:20,746 INFO    MainThread:52744 [wandb_run.py:_footer_sync_info():3862] logging synced files

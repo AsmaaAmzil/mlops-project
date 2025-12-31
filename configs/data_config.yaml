@@ -1,0 +1,30 @@
+# Data configuration
+data:
+  # Dataset parameters
+  dataset_name: "CIFAR10"
+  data_dir: "data/raw"
+  processed_dir: "data/processed"
+  
+  # Split ratios (should sum to 1.0)
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  
+  # Data augmentation
+  augment: True
+  
+  # Image parameters
+  image_size: 32
+  num_channels: 3
+  num_classes: 10
+  
+  # Data loading
+  batch_size: 64
+  num_workers: 4
+  pin_memory: True
+  
+  # Distributed training
+  distributed: False
+  
+  # Random seed for reproducibility
+  seed: 42

@@ -1,0 +1,47 @@
+2025/12/30 18:35:51 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2025/12/30 18:35:51 INFO mlflow.store.db.utils: Updating database tables
+2025/12/30 18:35:51 INFO alembic.runtime.migration: Context impl SQLiteImpl.
+2025/12/30 18:35:51 INFO alembic.runtime.migration: Will assume non-transactional DDL.
+2025/12/30 18:35:52 INFO alembic.runtime.migration: Context impl SQLiteImpl.
+2025/12/30 18:35:52 INFO alembic.runtime.migration: Will assume non-transactional DDL.
+[32m2025-12-30 18:35:52.439[0m | [1mINFO    [0m | [36m__main__[0m:[36mload_model[0m:[36m356[0m - [1mLoaded model from checkpoints/model_best.pth[0m
+C:\Users\admin\CascadeProjects\windsurf-project\.venv\Lib\site-packages\torchvision\datasets\cifar.py:83: VisibleDeprecationWarning: dtype(): align should be passed as Python or NumPy boolean but got `align=0`. Did you mean to pass a tuple to create a subarray type? (Deprecated NumPy 2.4)
+  entry = pickle.load(f, encoding="latin1")
+[32m2025-12-30 18:35:55.831[0m | [1mINFO    [0m | [36msrc.data.dataset[0m:[36mget_cifar10_loaders[0m:[36m142[0m - [1mTraining set size: 50000[0m
+[32m2025-12-30 18:35:55.832[0m | [1mINFO    [0m | [36msrc.data.dataset[0m:[36mget_cifar10_loaders[0m:[36m143[0m - [1mValidation set size: 0[0m
+[32m2025-12-30 18:35:55.832[0m | [1mINFO    [0m | [36msrc.data.dataset[0m:[36mget_cifar10_loaders[0m:[36m144[0m - [1mTest set size: 10000[0m
+[32m2025-12-30 18:35:55.833[0m | [1mINFO    [0m | [36msrc.data.dataset[0m:[36mget_cifar10_loaders[0m:[36m145[0m - [1mNumber of classes: 10[0m
+2025-12-30 18:35:55.866 | INFO     | __main__:_setup_logging:150 - Starting evaluation with config: {'training': {'batch_size': 64, 'num_epochs': 50, 'learning_rate': 0.001, 'weight_decay': '1e-4', 'momentum': 0.9, 'num_workers': 4, 'device': 'cpu', 'seed': 42, 'log_interval': 10}, 'model': {'name': 'SimpleCNN', 'pretrained': False, 'num_classes': 10}, 'distributed': {'backend': 'gloo', 'init_method': 'env://', 'world_size': 1, 'rank': 0, 'local_rank': 0, 'dist_url': 'tcp://127.0.0.1:12345', 'elastic': {'enabled': True, 'min_world_size': 1, 'max_world_size': 4, 'rdzv_backend': 'c10d', 'rdzv_endpoint': 'localhost:29500', 'rdzv_id': 'distributed_training', 'max_restarts': 3, 'restart_timeout': 300}}, 'data': {'dataset': 'CIFAR10', 'data_dir': 'data/raw', 'train_split': 0.8, 'val_split': 0.1, 'test_split': 0.1, 'download': True}, 'logging': {'log_dir': 'logs', 'checkpoint_dir': 'checkpoints', 'checkpoint_interval': 1, 'experiment_name': 'distributed_training', 'use_wandb': True, 'use_mlflow': True, 'output_dir': 'output'}, 'dvc': {'remote': 'storage', 'remote_url': 'gdrive://your-google-drive-folder-id', 'data_dir': 'data'}, 'kubeflow': {'namespace': 'kubeflow', 'image': 'your-registry/distributed-pytorch:latest', 'gpu_limit': 1, 'cpu_limit': '2', 'memory_limit': '8Gi', 'gpu_type': 'nvidia.com/gpu', 'node_selector': {}, 'tolerations': [], 'affinity': {}}}
+Evaluating:   0%|            | 0/157 [00:00<?, ?it/s]C:\Users\admin\CascadeProjects\windsurf-project\.venv\Lib\site-packages\torch\utils\data\dataloader.py:668: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  warnings.warn(warn_msg)
+Evaluating: 100%|██| 157/157 [00:11<00:00, 14.04it/s]
+2025-12-30 18:36:07.084 | INFO     | __main__:_log_metrics:213 -
+================================================================================
+2025-12-30 18:36:07.085 | INFO     | __main__:_log_metrics:214 - Evaluation Results:
+2025-12-30 18:36:07.087 | INFO     | __main__:_log_metrics:215 - Accuracy: 0.3052
+2025-12-30 18:36:07.088 | INFO     | __main__:_log_metrics:216 - Precision: 0.2923
+2025-12-30 18:36:07.089 | INFO     | __main__:_log_metrics:217 - Recall: 0.3052
+2025-12-30 18:36:07.090 | INFO     | __main__:_log_metrics:218 - F1 Score: 0.2537
+2025-12-30 18:36:07.091 | INFO     | __main__:_log_metrics:219 - Loss: 1.9476
+2025-12-30 18:36:07.092 | INFO     | __main__:_log_metrics:220 - ================================================================================
+
+2025-12-30 18:36:07.113 | INFO     | __main__:_log_metrics:227 -
+Classification Report:
+2025-12-30 18:36:07.134 | INFO     | __main__:_log_metrics:228 -               precision    recall  f1-score   support
+
+    airplane       0.39      0.49      0.43      1000
+  automobile       0.38      0.21      0.27      1000
+        bird       0.36      0.02      0.03      1000
+         cat       0.19      0.03      0.06      1000
+        deer       0.08      0.00      0.00      1000
+         dog       0.26      0.42      0.32      1000
+        frog       0.24      0.69      0.36      1000
+       horse       0.32      0.20      0.25      1000
+        ship       0.38      0.47      0.42      1000
+       truck       0.32      0.51      0.40      1000
+
+    accuracy                           0.31     10000
+   macro avg       0.29      0.31      0.25     10000
+weighted avg       0.29      0.31      0.25     10000
+
+2025-12-30 18:36:12.351 | INFO     | __main__:main:473 - Evaluation completed successfully!

@@ -1,0 +1,376 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    # Run tests daily at 2 AM UTC
+    - cron: '0 2 * * *'
+
+env:
+  PYTHON_VERSION: '3.8'
+  PYTORCH_VERSION: '1.9.0'
+
+jobs:
+  # Linting and code quality checks
+  lint:
+    runs-on: ubuntu-latest
+    name: Code Quality Checks
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install flake8 black isort mypy pytest pytest-cov
+        pip install -r requirements.txt
+    
+    - name: Run Black (code formatting)
+      run: black --check --diff src/ tests/ scripts/
+    
+    - name: Run isort (import sorting)
+      run: isort --check-only --diff src/ tests/ scripts/
+    
+    - name: Run flake8 (linting)
+      run: flake8 src/ tests/ scripts/ --max-line-length=88 --extend-ignore=E203,W503
+    
+    - name: Run mypy (type checking)
+      run: mypy src/ --ignore-missing-imports --no-strict-optional || true
+  
+  # Unit tests
+  test:
+    runs-on: ubuntu-latest
+    name: Unit Tests (CPU)
+    strategy:
+      matrix:
+        python-version: ['3.8', '3.9']
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+    
+    - name: Cache pip dependencies
+      uses: actions/cache@v3
+      with:
+        path: ~/.cache/pip
+        key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+        restore-keys: |
+          ${{ runner.os }}-pip-
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install pytest pytest-cov pytest-xdist
+    
+    - name: Cache datasets
+      uses: actions/cache@v3
+      with:
+        path: data/
+        key: cifar10-dataset-v1
+        restore-keys: |
+          cifar10-dataset-
+    
+    - name: Run unit tests
+      run: |
+        pytest tests/ -v \
+          --cov=src \
+          --cov-report=xml \
+          --cov-report=html \
+          --cov-fail-under=80 \
+          --dist=loadscope \
+          -x
+    
+    - name: Upload coverage to Codecov
+      uses: codecov/codecov-action@v3
+      with:
+        file: ./coverage.xml
+        flags: unittests
+        name: codecov-umbrella
+        fail_ci_if_error: false
+  
+  # Integration tests
+  integration-test:
+    runs-on: ubuntu-latest
+    name: Integration Tests
+    needs: [lint, test]
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Test data loading
+      run: |
+        python -c "
+        from src.data.dataset import get_data_loaders
+        train_loader, val_loader, test_loader = get_data_loaders(
+            data_dir='data/raw',
+            batch_size=32,
+            num_workers=2,
+            train_split=0.8,
+            val_split=0.1,
+            test_split=0.1,
+            download=True,
+            distributed=False
+        )
+        print(f'Train batches: {len(train_loader)}')
+        print(f'Val batches: {len(val_loader)}')
+        print(f'Test batches: {len(test_loader)}')
+        "
+    
+    - name: Test model creation
+      run: |
+        python -c "
+        from src.models.model import SimpleCNN
+        model = SimpleCNN(num_classes=10)
+        print(f'Model parameters: {sum(p.numel() for p in model.parameters())}')
+        "
+    
+    - name: Test training script (CPU mode)
+      run: |
+        python -m src.training.train \
+          --config config/params.yaml \
+          --cpu \
+          --num-epochs 2 \
+          --batch-size 32
+    
+    - name: Test evaluation script
+      run: |
+        python -m src.training.evaluate \
+          --config config/params.yaml \
+          --model-path checkpoints/model_best.pt \
+          --cpu
+  
+  # DVC pipeline tests
+  dvc-test:
+    runs-on: ubuntu-latest
+    name: DVC Pipeline Tests
+    needs: [integration-test]
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+      with:
+        fetch-depth: 0
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+    
+    - name: Install DVC and dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install dvc[s3] dvc-gdrive
+        pip install -r requirements.txt
+    
+    - name: Initialize DVC
+      run: |
+        dvc init
+        dvc remote add -d storage /tmp/dvc-storage
+    
+    - name: Test DVC pipeline
+      run: |
+        # Create dummy data files
+        mkdir -p data/processed
+        touch data/processed/train.pt data/processed/val.pt data/processed/test.pt
+        
+        # Run DVC pipeline
+        dvc repro --dry || true  # Dry run to check pipeline syntax
+  
+  # Build and test Docker image
+  docker-test:
+    runs-on: ubuntu-latest
+    name: Docker Image Test
+    needs: [integration-test]
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v2
+    
+    - name: Build Docker image
+      uses: docker/build-push-action@v4
+      with:
+        context: .
+        file: Dockerfile
+        push: false
+        tags: distributed-pytorch:test
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
+    
+    - name: Test Docker image
+      run: |
+        docker run --rm distributed-pytorch:test python -c "
+        import torch
+        print(f'PyTorch version: {torch.__version__}')
+        print(f'CPU available: {torch.cuda.is_available()}')
+        "
+  
+  # Deploy to staging (on main branch)
+  deploy-staging:
+    runs-on: ubuntu-latest
+    name: Deploy to Staging
+    needs: [dvc-test, docker-test]
+    if: github.ref == 'refs/heads/main'
+    environment: staging
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Run hyperparameter tuning (short run)
+      run: |
+        python -m src.training.hyperparameter_tuning \
+          --config config/params.yaml \
+          --n-trials 5 \
+          --study-name "staging-test-${{ github.run_number }}"
+    
+    - name: Compile Kubeflow pipeline
+      run: |
+        python kubeflow-pipeline.py
+        echo "Kubeflow pipeline compiled successfully"
+    
+    - name: Upload pipeline artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: kubeflow-pipeline
+        path: pytorch_training_pipeline.yaml
+        retention-days: 30
+  
+  # Performance benchmark
+  benchmark:
+    runs-on: ubuntu-latest
+    name: Performance Benchmark
+    needs: [deploy-staging]
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ env.PYTHON_VERSION }}
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install psutil
+    
+    - name: Run performance benchmark
+      run: |
+        python -c "
+        import time
+        import torch
+        from src.models.model import SimpleCNN
+        from src.data.dataset import get_data_loaders
+        
+        print('Running performance benchmark...')
+        
+        # Benchmark model creation
+        start = time.time()
+        model = SimpleCNN(num_classes=10)
+        model_time = time.time() - start
+        print(f'Model creation: {model_time:.3f}s')
+        
+        # Benchmark data loading
+        start = time.time()
+        train_loader, _, _ = get_data_loaders(
+            data_dir='data/raw',
+            batch_size=64,
+            num_workers=2,
+            train_split=0.8,
+            val_split=0.1,
+            test_split=0.1,
+            download=True,
+            distributed=False
+        )
+        data_time = time.time() - start
+        print(f'Data loading: {data_time:.3f}s')
+        
+        # Benchmark single batch
+        model.eval()
+        with torch.no_grad():
+            for inputs, _ in train_loader:
+                start = time.time()
+                outputs = model(inputs)
+                batch_time = time.time() - start
+                print(f'Batch inference: {batch_time:.3f}s')
+                break
+        
+        print('Benchmark completed!')
+        "
+  
+  # Security scan
+  security:
+    runs-on: ubuntu-latest
+    name: Security Scan
+    needs: [lint, test]
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Run Trivy vulnerability scanner
+      uses: aquasecurity/trivy-action@master
+      with:
+        scan-type: 'fs'
+        scan-ref: '.'
+        format: 'sarif'
+        output: 'trivy-results.sarif'
+    
+    - name: Upload Trivy scan results
+      uses: github/codeql-action/upload-sarif@v2
+      with:
+        sarif_file: 'trivy-results.sarif'
+    
+    - name: Run Bandit security linter
+      run: |
+        pip install bandit
+        bandit -r src/ -f json -o bandit-report.json || true
+    
+    - name: Upload Bandit results
+      uses: actions/upload-artifact@v3
+      with:
+        name: security-reports
+        path: bandit-report.json
+        retention-days: 30

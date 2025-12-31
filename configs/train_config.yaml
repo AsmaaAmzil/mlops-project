@@ -1,0 +1,148 @@
+# Model configuration
+model:
+  # Model architecture
+  name: "SimpleCNN"
+  num_classes: 10
+  
+  # Model saving
+  save_dir: "models"
+  checkpoint_interval: 5  # Save checkpoint every N epochs
+  save_best_only: True
+  
+  # Transfer learning
+  pretrained: False
+  freeze_backbone: False
+  
+  # Model parameters
+  dropout_rate: 0.5
+  
+# Training configuration
+training:
+  # General settings
+  device: "cuda"  # 'cuda' or 'cpu'
+  seed: 42
+  
+  # Training parameters
+  num_epochs: 50
+  batch_size: 256  # Global batch size (will be divided by number of GPUs)
+  
+  # Optimization
+  optimizer: "Adam"  # 'SGD', 'Adam', 'AdamW', etc.
+  learning_rate: 0.001
+  weight_decay: 1e-4
+  momentum: 0.9  # For SGD
+  
+  # Learning rate scheduling
+  lr_scheduler: "StepLR"  # 'StepLR', 'CosineAnnealingLR', 'ReduceLROnPlateau', etc.
+  lr_step_size: 10  # For StepLR
+  lr_gamma: 0.1  # For StepLR
+  
+  # Gradient clipping
+  max_grad_norm: 1.0
+  
+  # Early stopping
+  early_stopping_patience: 10
+  min_delta: 0.001
+  
+  # Mixed precision training
+  use_amp: True
+  
+  # Logging
+  log_dir: "logs"
+  log_interval: 10  # Log every N batches
+  
+  # Checkpointing
+  checkpoint_dir: "checkpoints"
+  
+  # Distributed training
+  distributed: True
+  backend: "nccl"  # 'nccl' for GPU, 'gloo' for CPU
+  init_method: "env://"
+  world_size: 1  # Will be set by the launcher
+  rank: 0  # Will be set by the launcher
+  
+  # DDP settings
+  find_unused_parameters: False
+  gradient_as_bucket_view: True
+  
+# Evaluation configuration
+evaluation:
+  # Metrics
+  metrics: ["accuracy", "precision", "recall", "f1"]
+  
+  # Validation
+  val_interval: 1  # Validate every N epochs
+  
+  # Testing
+  test_after_train: True
+  
+  # Logging
+  log_confusion_matrix: True
+  log_class_report: True
+  
+# Experiment tracking
+tracking:
+  # Weights & Biases
+  use_wandb: True
+  wandb_project: "distributed-pytorch"
+  wandb_entity: "your-username"  # Your W&B username
+  
+  # MLflow
+  use_mlflow: True
+  mlflow_tracking_uri: "mlruns"
+  
+  # TensorBoard
+  use_tensorboard: True
+  
+# Data configuration (can be overridden from data_config.yaml)
+data:
+  data_dir: "data/processed"
+  batch_size: 256  # Per-GPU batch size
+  num_workers: 4
+  pin_memory: True
+  
+# Distributed training configuration
+distributed:
+  # Communication backend
+  backend: "nccl"  # 'nccl' for GPU, 'gloo' for CPU
+  
+  # Initialization
+  init_method: "env://"
+  
+  # Process group
+  world_size: 1  # Will be set by the launcher
+  rank: 0  # Will be set by the launcher
+  
+  # Distributed data parallel (DDP) specific
+  ddp_bucket_cap_mb: 25  # 25MB by default
+  gradient_as_bucket_view: True
+  
+  # Performance tuning
+  find_unused_parameters: False
+  
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # File logging
+  file_log: "logs/training.log"
+  
+  # Console logging
+  console: True
+  
+# Checkpointing
+checkpoint:
+  save_dir: "checkpoints"
+  save_interval: 1  # Save checkpoint every N epochs
+  save_best_only: True
+  
+  # Model checkpointing
+  model_filename: "model_epoch_{epoch:03d}.pt"
+  best_model_filename: "model_best.pt"
+  
+  # Optimizer checkpointing
+  save_optimizer: True
+  
+  # Learning rate scheduler checkpointing
+  save_scheduler: True

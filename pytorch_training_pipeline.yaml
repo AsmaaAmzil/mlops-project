@@ -1,0 +1,386 @@
+# PIPELINE DEFINITION
+# Name: distributed-pytorch-training
+# Description: A pipeline that trains a PyTorch model using distributed training
+# Inputs:
+#    batch_size: int [Default: 64.0]
+#    config_path: str [Default: '/app/configs/params.yaml']
+#    data_dir: str [Default: '/app/data']
+#    dataset_name: str [Default: 'CIFAR10']
+#    learning_rate: float [Default: 0.001]
+#    model_dir: str [Default: '/app/models']
+#    num_epochs: int [Default: 10.0]
+#    num_workers: int [Default: 2.0]
+#    output_dir: str [Default: '/app/output']
+#    test_split: float [Default: 0.15]
+#    train_split: float [Default: 0.7]
+#    val_split: float [Default: 0.15]
+components:
+  comp-evaluate-model-op:
+    executorLabel: exec-evaluate-model-op
+    inputDefinitions:
+      parameters:
+        config_path:
+          parameterType: STRING
+        model_path:
+          parameterType: STRING
+        output_dir:
+          parameterType: STRING
+        test_data_path:
+          parameterType: STRING
+    outputDefinitions:
+      parameters:
+        confusion_matrix_path:
+          parameterType: STRING
+        evaluation_metrics:
+          parameterType: STRING
+  comp-prepare-data-op:
+    executorLabel: exec-prepare-data-op
+    inputDefinitions:
+      parameters:
+        data_dir:
+          parameterType: STRING
+        dataset_name:
+          parameterType: STRING
+        test_split:
+          parameterType: NUMBER_DOUBLE
+        train_split:
+          parameterType: NUMBER_DOUBLE
+        val_split:
+          parameterType: NUMBER_DOUBLE
+    outputDefinitions:
+      parameters:
+        test_data_path:
+          parameterType: STRING
+        train_data_path:
+          parameterType: STRING
+        val_data_path:
+          parameterType: STRING
+  comp-train-model-op:
+    executorLabel: exec-train-model-op
+    inputDefinitions:
+      parameters:
+        config_path:
+          parameterType: STRING
+        model_output_dir:
+          parameterType: STRING
+        num_workers:
+          defaultValue: 2.0
+          isOptional: true
+          parameterType: NUMBER_INTEGER
+        train_data_path:
+          parameterType: STRING
+        val_data_path:
+          parameterType: STRING
+    outputDefinitions:
+      parameters:
+        metrics_path:
+          parameterType: STRING
+        model_path:
+          parameterType: STRING
+deploymentSpec:
+  executors:
+    exec-evaluate-model-op:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - evaluate_model_op
+        command:
+        - sh
+        - -c
+        - "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip ||\
+          \ python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1\
+          \ python3 -m pip install --quiet --no-warn-script-location 'kfp==2.15.2'\
+          \ '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"3.9\"' && \"\
+          $0\" \"$@\"\n"
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef evaluate_model_op(\n    config_path: str,\n    model_path: str,\n\
+          \    test_data_path: str,\n    output_dir: str\n) -> NamedTuple('Outputs',\
+          \ [\n    ('evaluation_metrics', str),\n    ('confusion_matrix_path', str)\n\
+          ]):\n    \"\"\"Evaluate the trained model.\"\"\"\n    import os\n    import\
+          \ subprocess\n    import json\n    import yaml\n\n    print(\"Starting model\
+          \ evaluation...\")\n\n    # Create output directory\n    os.makedirs(output_dir,\
+          \ exist_ok=True)\n\n    # Run evaluation\n    cmd = [\n        \"python\"\
+          , \"-m\", \"src.training.evaluate\",\n        \"--config\", config_path,\n\
+          \        \"--model-path\", model_path,\n        \"--test-data-path\", test_data_path,\n\
+          \        \"--output-dir\", output_dir\n    ]\n\n    print(f\"Running command:\
+          \ {' '.join(cmd)}\")\n\n    # Execute evaluation\n    result = subprocess.run(cmd,\
+          \ capture_output=True, text=True)\n\n    if result.returncode != 0:\n  \
+          \      print(f\"Evaluation failed: {result.stderr}\")\n        raise RuntimeError(f\"\
+          Evaluation failed with return code {result.returncode}\")\n\n    # Get paths\n\
+          \    metrics_path = os.path.join(output_dir, \"evaluation_metrics.json\"\
+          )\n    confusion_matrix_path = os.path.join(output_dir, \"confusion_matrix.png\"\
+          )\n\n    print(f\"Evaluation completed successfully!\")\n    print(f\"Metrics\
+          \ saved to: {metrics_path}\")\n    print(f\"Confusion matrix saved to: {confusion_matrix_path}\"\
+          )\n\n    return (metrics_path, confusion_matrix_path)\n\n"
+        image: windsurf-training:latest
+        resources:
+          cpuLimit: 1.0
+          memoryLimit: 4.294967296
+          resourceCpuLimit: '1'
+          resourceMemoryLimit: 4Gi
+    exec-prepare-data-op:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - prepare_data_op
+        command:
+        - sh
+        - -c
+        - "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip ||\
+          \ python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1\
+          \ python3 -m pip install --quiet --no-warn-script-location 'kfp==2.15.2'\
+          \ '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"3.9\"' && \"\
+          $0\" \"$@\"\n"
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef prepare_data_op(\n    data_dir: str,\n    dataset_name: str,\n\
+          \    train_split: float,\n    val_split: float,\n    test_split: float\n\
+          ) -> NamedTuple('Outputs', [\n    ('train_data_path', str),\n    ('val_data_path',\
+          \ str),\n    ('test_data_path', str)\n]):\n    \"\"\"Prepare data for training.\"\
+          \"\"\n    import os\n    import torch\n    from torchvision import datasets,\
+          \ transforms\n    from torch.utils.data import random_split\n\n    print(f\"\
+          Preparing {dataset_name} dataset...\")\n\n    # Create data directory\n\
+          \    os.makedirs(data_dir, exist_ok=True)\n\n    # Data transformations\n\
+          \    transform = transforms.Compose([\n        transforms.ToTensor(),\n\
+          \        transforms.Normalize((0.4914, 0.4822, 0.4465), (0.2470, 0.2435,\
+          \ 0.2616)),\n    ])\n\n    # Load dataset\n    if dataset_name == \"CIFAR10\"\
+          :\n        full_dataset = datasets.CIFAR10(\n            root=data_dir,\n\
+          \            train=True,\n            download=True,\n            transform=transform\n\
+          \        )\n        test_dataset = datasets.CIFAR10(\n            root=data_dir,\n\
+          \            train=False,\n            download=True,\n            transform=transform\n\
+          \        )\n    else:\n        raise ValueError(f\"Unsupported dataset:\
+          \ {dataset_name}\")\n\n    # Split training data\n    num_train = len(full_dataset)\n\
+          \    num_val = int(val_split * num_train)\n    num_train = num_train - num_val\n\
+          \n    train_dataset, val_dataset = random_split(\n        full_dataset,\n\
+          \        [num_train, num_val],\n        generator=torch.Generator().manual_seed(42)\n\
+          \    )\n\n    # Save datasets\n    train_path = os.path.join(data_dir, \"\
+          train.pt\")\n    val_path = os.path.join(data_dir, \"val.pt\")\n    test_path\
+          \ = os.path.join(data_dir, \"test.pt\")\n\n    torch.save(train_dataset,\
+          \ train_path)\n    torch.save(val_dataset, val_path)\n    torch.save(test_dataset,\
+          \ test_path)\n\n    print(f\"Data prepared successfully:\")\n    print(f\"\
+          \  Train: {len(train_dataset)} samples\")\n    print(f\"  Val: {len(val_dataset)}\
+          \ samples\")\n    print(f\"  Test: {len(test_dataset)} samples\")\n\n  \
+          \  return (train_path, val_path, test_path)\n\n"
+        image: windsurf-training:latest
+        resources:
+          cpuLimit: 1.0
+          memoryLimit: 4.294967296
+          resourceCpuLimit: '1'
+          resourceMemoryLimit: 4Gi
+    exec-train-model-op:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - train_model_op
+        command:
+        - sh
+        - -c
+        - "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip ||\
+          \ python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1\
+          \ python3 -m pip install --quiet --no-warn-script-location 'kfp==2.15.2'\
+          \ '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"3.9\"' && \"\
+          $0\" \"$@\"\n"
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef train_model_op(\n    config_path: str,\n    train_data_path:\
+          \ str,\n    val_data_path: str,\n    model_output_dir: str,\n    num_workers:\
+          \ int = 2\n) -> NamedTuple('Outputs', [\n    ('model_path', str),\n    ('metrics_path',\
+          \ str)\n]):\n    \"\"\"Train the model using distributed training.\"\"\"\
+          \n    import os\n    import subprocess\n    import json\n    import yaml\n\
+          \n    print(\"Starting model training...\")\n\n    # Load config\n    with\
+          \ open(config_path, 'r') as f:\n        config = yaml.safe_load(f)\n\n \
+          \   # Update config with data paths\n    config['data']['train_data_path']\
+          \ = train_data_path\n    config['data']['val_data_path'] = val_data_path\n\
+          \    config['training']['num_workers'] = num_workers\n\n    # Save updated\
+          \ config\n    updated_config_path = \"/tmp/updated_config.yaml\"\n    with\
+          \ open(updated_config_path, 'w') as f:\n        yaml.dump(config, f)\n\n\
+          \    # Create output directory\n    os.makedirs(model_output_dir, exist_ok=True)\n\
+          \n    # Run training\n    cmd = [\n        \"python\", \"-m\", \"torch.distributed.launch\"\
+          ,\n        \"--nproc_per_node\", str(num_workers),\n        \"--nnodes\"\
+          , \"1\",\n        \"--node_rank\", \"0\",\n        \"--master_addr\", \"\
+          localhost\",\n        \"--master_port\", \"29500\",\n        \"/app/src/training/train.py\"\
+          ,\n        \"--config\", updated_config_path,\n        \"--model-output-dir\"\
+          , model_output_dir\n    ]\n\n    print(f\"Running command: {' '.join(cmd)}\"\
+          )\n\n    # Execute training\n    result = subprocess.run(cmd, capture_output=True,\
+          \ text=True)\n\n    if result.returncode != 0:\n        print(f\"Training\
+          \ failed: {result.stderr}\")\n        raise RuntimeError(f\"Training failed\
+          \ with return code {result.returncode}\")\n\n    # Find the best model\n\
+          \    model_path = os.path.join(model_output_dir, \"model_best.pth\")\n \
+          \   metrics_path = os.path.join(model_output_dir, \"training_metrics.json\"\
+          )\n\n    # Create metrics file if it doesn't exist\n    if not os.path.exists(metrics_path):\n\
+          \        metrics = {\n            \"final_accuracy\": 0.0,\n           \
+          \ \"final_loss\": 0.0,\n            \"epochs_trained\": 0\n        }\n \
+          \       with open(metrics_path, 'w') as f:\n            json.dump(metrics,\
+          \ f)\n\n    print(f\"Training completed successfully!\")\n    print(f\"\
+          Model saved to: {model_path}\")\n    print(f\"Metrics saved to: {metrics_path}\"\
+          )\n\n    return (model_path, metrics_path)\n\n"
+        image: windsurf-training:latest
+        resources:
+          memoryLimit: 8.589934592
+          resourceCpuLimit: '{{$.inputs.parameters[''pipelinechannel--num_workers'']}}'
+          resourceMemoryLimit: 8Gi
+pipelineInfo:
+  description: A pipeline that trains a PyTorch model using distributed training
+  name: distributed-pytorch-training
+root:
+  dag:
+    tasks:
+      evaluate-model-op:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-evaluate-model-op
+        dependentTasks:
+        - prepare-data-op
+        - train-model-op
+        inputs:
+          parameters:
+            config_path:
+              componentInputParameter: config_path
+            model_path:
+              taskOutputParameter:
+                outputParameterKey: model_path
+                producerTask: train-model-op
+            output_dir:
+              componentInputParameter: output_dir
+            test_data_path:
+              taskOutputParameter:
+                outputParameterKey: test_data_path
+                producerTask: prepare-data-op
+        taskInfo:
+          name: evaluate-model-op
+      prepare-data-op:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-prepare-data-op
+        inputs:
+          parameters:
+            data_dir:
+              componentInputParameter: data_dir
+            dataset_name:
+              componentInputParameter: dataset_name
+            test_split:
+              componentInputParameter: test_split
+            train_split:
+              componentInputParameter: train_split
+            val_split:
+              componentInputParameter: val_split
+        taskInfo:
+          name: prepare-data-op
+      train-model-op:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-train-model-op
+        dependentTasks:
+        - prepare-data-op
+        inputs:
+          parameters:
+            config_path:
+              componentInputParameter: config_path
+            cpu_limit:
+              runtimeValue:
+                constant: '{{$.inputs.parameters[''pipelinechannel--num_workers'']}}'
+            model_output_dir:
+              componentInputParameter: model_dir
+            num_workers:
+              componentInputParameter: num_workers
+            pipelinechannel--num_workers:
+              componentInputParameter: num_workers
+            train_data_path:
+              taskOutputParameter:
+                outputParameterKey: train_data_path
+                producerTask: prepare-data-op
+            val_data_path:
+              taskOutputParameter:
+                outputParameterKey: val_data_path
+                producerTask: prepare-data-op
+        taskInfo:
+          name: train-model-op
+  inputDefinitions:
+    parameters:
+      batch_size:
+        defaultValue: 64.0
+        isOptional: true
+        parameterType: NUMBER_INTEGER
+      config_path:
+        defaultValue: /app/configs/params.yaml
+        isOptional: true
+        parameterType: STRING
+      data_dir:
+        defaultValue: /app/data
+        isOptional: true
+        parameterType: STRING
+      dataset_name:
+        defaultValue: CIFAR10
+        isOptional: true
+        parameterType: STRING
+      learning_rate:
+        defaultValue: 0.001
+        isOptional: true
+        parameterType: NUMBER_DOUBLE
+      model_dir:
+        defaultValue: /app/models
+        isOptional: true
+        parameterType: STRING
+      num_epochs:
+        defaultValue: 10.0
+        isOptional: true
+        parameterType: NUMBER_INTEGER
+      num_workers:
+        defaultValue: 2.0
+        isOptional: true
+        parameterType: NUMBER_INTEGER
+      output_dir:
+        defaultValue: /app/output
+        isOptional: true
+        parameterType: STRING
+      test_split:
+        defaultValue: 0.15
+        isOptional: true
+        parameterType: NUMBER_DOUBLE
+      train_split:
+        defaultValue: 0.7
+        isOptional: true
+        parameterType: NUMBER_DOUBLE
+      val_split:
+        defaultValue: 0.15
+        isOptional: true
+        parameterType: NUMBER_DOUBLE
+schemaVersion: 2.1.0
+sdkVersion: kfp-2.15.2

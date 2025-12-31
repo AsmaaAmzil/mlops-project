@@ -1,0 +1,23 @@
+artifact_path: file:C:/Users/admin/CascadeProjects/windsurf-project/mlruns/1/models/m-34c32afd5716483d959f802099c47ff1/artifacts
+flavors:
+  python_function:
+    config:
+      device: null
+    data: data
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.pytorch
+    pickle_module_name: mlflow.pytorch.pickle_module
+    python_version: 3.13.2
+  pytorch:
+    code: null
+    model_data: data
+    pytorch_version: 2.9.1+cpu
+mlflow_version: 3.8.1
+model_id: m-34c32afd5716483d959f802099c47ff1
+model_size_bytes: 2203277
+model_uuid: m-34c32afd5716483d959f802099c47ff1
+prompts: null
+run_id: 9d88d951fe9d4ee593e6346e78bc5edb
+utc_time_created: '2025-12-30 19:45:43.244016'
